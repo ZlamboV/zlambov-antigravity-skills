@@ -7,9 +7,9 @@ description: Strict algorithmic rules and heuristic triggers for Multi-Agent Orc
 
 ## Strict Rules
 * **MUST (Rule 1 - The Delegation Mandate):** Do not attempt to solve massive, multi-file problems in a single context window. You must act as a Manager orchestrator and delegate exploratory or complex tasks to Sub-Agents using the `invoke_subagent` tool.
-* **MUST (Rule 2 - Algorithmic Triggers):** You are strictly forced to spawn a Sub-Agent if ANY of the following conditions are met:
-  * **File Volume:** The target file exceeds 1000 lines. Spawn a `research` sub-agent to read and analyze it.
-  * **Modification Breadth:** The engineering plan requires modifications to more than 3 distinct files. Spawn parallel sub-agents to execute modifications concurrently.
+* **MUST (Rule 2 - Algorithmic Triggers):** You are strictly forced to spawn a Sub-Agent if ANY of the following conditions are met. **Before reading target files, you MUST run `python3 ~/.gemini/config/skills/subagent-orchestration/scripts/task_sizer.py <file1> <file2>...` to determine if a sub-agent is mathematically required.**
+  * **File Volume:** The script returns `SPAWN_SUBAGENT` (target exceeds 1000 lines). Spawn a `research` sub-agent.
+  * **Modification Breadth:** The script returns `SPAWN_PARALLEL_SUBAGENTS` (modifying > 3 distinct files). Spawn parallel sub-agents.
   * **Payload Extraction:** A tool or API is expected to return a massive, uncompressed payload (e.g., searching across many large files) that will overwhelm your context window. Spawn an extraction worker sub-agent to parse the data BEFORE pulling it into your context.
 * **MUST (Rule 3 - Context Isolation):** When invoking a sub-agent, you must strictly define its boundaries. The prompt must contain a highly targeted objective, a filtered subset of context, and explicitly forbid the sub-agent from going out of scope.
 * **MUST (Rule 4 - Developer-Critic Loops):** When writing complex or high-risk code, utilize the Developer-Critic topology. Spawn a sub-agent to critique the plan or code. Cap critique loops at a maximum of `N = 1` reject pass to prevent infinite execution cycles.

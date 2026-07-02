@@ -7,7 +7,9 @@ description: Rules and algorithms for creating or updating AI Agent Skills using
 
 ## Strict Rules
 * **MUST** utilize a 3-level Progressive Disclosure architecture for every skill: Level 1 (YAML Metadata), Level 2 (`SKILL.md`), Level 3 (`REFERENCE.md` and `scripts/`).
-* **MUST** write the `description` in the YAML frontmatter in the **third person** and explicitly define **WHAT** the skill does and **WHEN** to trigger it (e.g., "Use when...").
+* **MUST (Rule 2 - Actionable Triggers):** The `description` inside the YAML frontmatter is the ONLY text the agent reads to decide whether to trigger the skill. It MUST be written in the third person as a strict condition (e.g., "Use this whenever the user asks to...", "Activate this skill when...").
+* **MUST (Rule 3 - Pre-Commit Validation):** Before finalizing any new skill, you MUST run `python3 ~/.gemini/config/skills/skill-authoring/scripts/skill_validator.py <skill_directory>`. If the script returns `BLOCKED` (missing YAML, missing SKILL.md), you must fix the structure before proceeding.
+* **MUST (Rule 4 - Orthogonality):** New skills MUST NOT overlap with existing skills. If a user asks for a new rule, first search existing `SKILL.md` files in the workspace. If a related skill exists, append the rule to it rather than creating a duplicate domain.
 * **MUST** keep `SKILL.md` highly concise, strictly outlining rules and checklists. Do not include conceptual explanations or long code blocks here.
 * **MUST** move complex conceptual explanations, architectural deep-dives, and code examples (The Bad Way vs The Good Way) to a `REFERENCE.md` file.
 * **MUST** restrict internal references (links) to exactly 1 level deep from `SKILL.md`. Do not create nested reference chains (`SKILL.md` -> `advanced.md` -> `details.md`).
