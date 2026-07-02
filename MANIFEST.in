@@ -1,0 +1,2 @@
+recursive-include global_skills *
+recursive-include project_templates *
