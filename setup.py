@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="zlambov-antigravity-skills",
-    version="1.2.1",
+    version="1.2.2",
     description="Agent Governance Framework Skills for Google Antigravity",
     author="ZlamboV",
     packages=find_packages(),
