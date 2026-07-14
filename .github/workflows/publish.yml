@@ -19,7 +19,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          registry-url: 'https://registry.npmjs.org'
+          # We DO NOT specify registry-url here to prevent setup-node from writing 
+          # an empty auth token placeholder to .npmrc, which breaks OIDC fallback.
 
       - name: Update npm
         run: npm install -g npm@latest
