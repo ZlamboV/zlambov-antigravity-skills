@@ -1,0 +1,31 @@
+{
+  "name": "zlambov-antigravity-skills",
+  "version": "1.1.0",
+  "description": "Agent Governance Framework - strict invariants and validation scripts for Antigravity and AI agents.",
+  "main": "bin/cli.js",
+  "bin": {
+    "zlambov-skills": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "global_skills",
+    "project_templates"
+  ],
+  "keywords": [
+    "antigravity",
+    "claude",
+    "agent-governance",
+    "ai-agent",
+    "skills"
+  ],
+  "author": "ZlamboV",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZlamboV/zlambov-antigravity-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ZlamboV/zlambov-antigravity-skills/issues"
+  },
+  "homepage": "https://github.com/ZlamboV/zlambov-antigravity-skills#readme"
+}
